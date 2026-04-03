@@ -699,6 +699,17 @@ fn file_link_keeps_absolute_paths_outside_cwd() {
 }
 
 #[test]
+fn file_link_decodes_percent_encoded_bare_paths() {
+    let text = render_markdown_text(
+        "[path](/Volumes/Archiv%201/Bilder/Pers%C3%B6nliches/Kleidung/)",
+    );
+    let expected = Text::from(Line::from_iter([
+        "/Volumes/Archiv 1/Bilder/Persönliches/Kleidung/".cyan(),
+    ]));
+    assert_eq!(text, expected);
+}
+
+#[test]
 fn file_link_appends_hash_anchor_when_label_lacks_it() {
     let text = render_markdown_text_for_cwd(
         "[markdown_render.rs](file:///Users/example/code/codex/codex-rs/tui/src/markdown_render.rs#L74C3)",
