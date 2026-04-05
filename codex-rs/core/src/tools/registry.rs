@@ -306,6 +306,7 @@ impl ToolRegistry {
                 &invocation.session,
                 &invocation.turn,
                 invocation.call_id.clone(),
+                invocation.tool_name.clone(),
                 pre_tool_use_payload.command.clone(),
             )
             .await
@@ -376,6 +377,7 @@ impl ToolRegistry {
                     &invocation.session,
                     &invocation.turn,
                     invocation.call_id.clone(),
+                    invocation.tool_name.clone(),
                     post_tool_use_payload.command,
                     post_tool_use_payload.tool_response,
                 )
